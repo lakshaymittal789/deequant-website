@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens (Tailwind v4: the theme lives here in CSS, not in a JS config).
+ * Every token below becomes a utility, e.g. --color-ink -> text-ink / bg-ink,
+ * --radius-panel -> rounded-panel, --text-display -> text-display.
+ */
+@theme {
+  /* Typography */
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Neutrals */
+  --color-ink: #1a1714;
+  --color-muted: #5b5650;
+  --color-subtle: #6b6560;
+  --color-border: #e7e2dc;
+  --color-divider: #eeebe7;
+  --color-surface: #f3f1ee;
+  --color-input-border: #8c847c; /* 3.7:1 on white, meets WCAG 1.4.11 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Brand */
+  --color-brand-brown: #5c3310;
+  --color-brand-brown-hover: #3b2208;
+  --color-brand-label: #8a4512;
+  --color-wordmark-sub: #6b4a2a;
+  --color-gold: #f5d97a;
+  --color-gold-hover: #efcb55;
+  --color-gold-ink: #3b2208;
+
+  /* Panels */
+  --color-panel-blue: #cfe0f8;
+  --color-panel-blue-light: #e6eefb;
+  --color-panel-text: #2f3a4a;
+
+  /* Status chips */
+  --color-chip-green: #1f6b35;
+  --color-chip-green-bg: #e3f3e6;
+  --color-chip-blue: #1d4ed8;
+  --color-chip-blue-bg: #e4ecfb;
+  --color-chip-amber: #8a4512;
+  --color-chip-amber-bg: #fbefd9;
+  --color-chart: #2e7d45;
+
+  /* CEO section */
+  --color-ceo-dark: #1f1a15;
+  --color-ceo-panel: #2a231c;
+  --color-ceo-text: #f7f2ea;
+  --color-ceo-meta: #d9cfc2;
+  --color-ceo-body: #e8e0d4;
+  --color-ceo-border: #6b5d4d;
+
+  --color-focus: #2f6fde;
+
+  /* Form feedback */
+  --color-error: #b42318;
+  --color-error-ink: #8a1c12;
+  --color-error-bg: #fdf2f1;
+  --color-error-border: #f4c7c3;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-panel: 36px;
+  --radius-panel-sm: 32px;
+  --radius-hero: 28px;
+  --radius-card: 24px;
+  --radius-card-sm: 20px;
+
+  /* Layout */
+  --container-content: 1200px;
+
+  /* Fluid headline scale (weight 600, tight tracking, ~1 line-height) */
+  --text-display: clamp(2.5rem, 7vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+
+  --text-statement: clamp(2.25rem, 6vw, 5.25rem);
+  --text-statement--line-height: 1;
+  --text-statement--letter-spacing: -0.045em;
+  --text-statement--font-weight: 600;
+
+  --text-section: clamp(2.125rem, 5vw, 4rem);
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.04em;
+  --text-section--font-weight: 600;
+
+  --text-contact: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-contact--line-height: 1;
+  --text-contact--letter-spacing: -0.045em;
+  --text-contact--font-weight: 600;
+
+  --text-ceo: clamp(2.125rem, 4.5vw, 3.75rem);
+  --text-ceo--line-height: 1.02;
+  --text-ceo--letter-spacing: -0.04em;
+  --text-ceo--font-weight: 600;
+
+  --text-lead: clamp(1.125rem, 1.6vw, 1.4rem);
+  --text-lead--line-height: 1.5;
+  --text-lead-sm: clamp(1.125rem, 1.5vw, 1.35rem);
+  --text-lead-sm--line-height: 1.55;
+  --text-about: clamp(1.25rem, 2vw, 1.6rem);
+  --text-about--line-height: 1.5;
+  --text-figure: clamp(1.75rem, 4vw, 2.75rem);
+  --text-figure--line-height: 1.15;
+
+  /* Elevation: soft, warm-tinted, layered shadows */
+  --shadow-soft: 0 1px 2px rgb(26 23 20 / 0.04), 0 4px 12px -4px rgb(26 23 20 / 0.06);
+  --shadow-card: 0 1px 2px rgb(26 23 20 / 0.04), 0 12px 32px -16px rgb(26 23 20 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(26 23 20 / 0.05), 0 22px 44px -18px rgb(26 23 20 / 0.24);
+  --shadow-panel: 0 30px 70px -40px rgb(26 23 20 / 0.35);
+  --shadow-photo: 0 40px 80px -40px rgb(59 34 8 / 0.35);
+  --shadow-brown: 0 10px 24px -10px rgb(92 51 16 / 0.55);
+  --shadow-gold: 0 10px 24px -12px rgb(160 120 20 / 0.55);
+  --shadow-header: 0 1px 0 rgb(26 23 20 / 0.06), 0 10px 30px -18px rgb(26 23 20 / 0.25);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-hero-in: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-hero-photo: hero-photo 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-panel-in: panel-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hero-photo {
+    from {
+      transform: scale(0.98);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0.01;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    /* Offset in-page anchors for the sticky header. */
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: var(--color-brand-brown);
+  }
+  a:hover {
+    color: var(--color-brand-brown-hover);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* Respect users who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Scroll reveal. Elements marked data-reveal fade up when they enter the
+ * viewport (RevealObserver adds .is-visible). Content is only hidden when the
+ * inline script has set html.js and the user hasn't asked for reduced motion.
+ * If the observer hasn't started within 3s, the script removes html.js again.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      transform 700ms var(--ease-out-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  /* Dashboard chart draws itself in once revealed. */
+  .js [data-reveal] .chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1800ms var(--ease-out-soft) 300ms;
+  }
+  .js [data-reveal].is-visible .chart-line {
+    stroke-dashoffset: 0;
+  }
+
+  /* "How we work" step rules draw from left to right. */
+  .js [data-reveal] .rule-grow {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--ease-out-soft) calc(var(--d, 0ms) + 150ms);
+  }
+  .js [data-reveal].is-visible .rule-grow {
+    transform: none;
+  }
+
+  .chart-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chart-pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes chart-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Hover lift for cards; motion only, shadows always present. */
+@utility lift {
+  transition:
+    transform 300ms var(--ease-out-soft),
+    box-shadow 300ms var(--ease-out-soft);
+  &:hover {
+    @media (hover: hover) {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+@utility container-content {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-content);
+  padding-inline: 24px;
 }
