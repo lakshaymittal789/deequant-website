@@ -33,7 +33,7 @@ export const site = {
     phone2Display: "95920 00921",
     phone2Href: "tel:+919592000921",
     phone2E164: "+919592000921",
-    email: "deequant.in@gmail.com",
+    email: "deequantwealth@gmail.com",
     // From the business card in the brochure.
     address: "SCF 95, First Floor, Model Town Phase II, Opp. SBI Zonal Office, Bathinda, Punjab 151001",
     addressParts: {
@@ -46,8 +46,7 @@ export const site = {
   },
 
   compliance: {
-    // TODO: AMFI ARN and/or SEBI registration number, exactly as registered.
-    registration: "[AMFI ARN / SEBI registration number]",
+    registration: "AMFI ARN 63720",
     riskDisclaimer:
       "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.",
     sampleDataNote:
