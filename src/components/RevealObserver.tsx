@@ -26,7 +26,27 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    // A hydration mismatch makes React replace or re-class revealed nodes; re-observe them so they don't stay hidden.
+    const pending = (el: Element) => el.matches("[data-reveal]:not(.is-visible)");
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes") {
+          if (pending(m.target as Element)) io.observe(m.target as Element);
+          continue;
+        }
+        for (const node of m.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (pending(node)) io.observe(node);
+          node.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((el) => io.observe(el));
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
 
   return null;

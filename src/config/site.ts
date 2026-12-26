@@ -87,6 +87,7 @@ export const nav = [
   { label: "Services", href: "/#services" },
   { label: "How we work", href: "/#how" },
   { label: "Our CEO", href: "/#ceo" },
+  { label: "Publications", href: "/#publications" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -137,6 +138,27 @@ export const about = {
     { title: "Always reachable", body: "A real person answers your call, not a ticket number." },
   ],
 } as const;
+
+export const books = [
+  {
+    title: "Sunshine for the Sunset",
+    subtitle: "A Complete Retirement Planning Guide",
+    topic: "Retirement planning",
+    blurb:
+      "A practical, step-by-step guide to planning a secure and comfortable retirement: how much you need, where to invest it, and how to make it last.",
+    amazonHref: "https://www.amazon.in/dp/9362615223",
+    cover: "bookSunshine",
+  },
+  {
+    title: "The CIBIL Mirage",
+    subtitle: "Dissecting the Myths of Credit Reporting",
+    topic: "Credit & CIBIL",
+    blurb:
+      "A plain-language look at how credit scores really work in India, the myths around them, and how to build and protect a healthy CIBIL score.",
+    amazonHref: "https://www.amazon.in/dp/B0F6D6S5ZZ",
+    cover: "bookCibil",
+  },
+] as const;
 
 export const preferredTimes = [
   { value: "morning", label: "Morning (9 am – 12 pm)" },
